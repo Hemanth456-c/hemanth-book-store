@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalog — LitShelf</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">📖 Lit<span>Shelf</span></a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="catalog.html" class="active">Catalog</a></li>
+        <li><a href="cart.html" class="cart-link">Cart <span id="cart-count" class="cart-badge">0</span></a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="section-title">Book Catalog</h1>
+
+    <div class="filters">
+      <input type="search" id="search-input" placeholder="Search by title or author…" aria-label="Search books">
+      <select id="category-filter" aria-label="Filter by category">
+        <option value="">All categories</option>
+      </select>
+      <button type="button" class="btn btn-teal" id="search-btn">Search</button>
+    </div>
+
+    <div id="catalog-books">
+      <p class="loading">Loading catalog…</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>LitShelf © 2026 — College Project · HTML · CSS · JavaScript · Java</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/fallback-data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    const searchInput = document.getElementById("search-input");
+    const categoryFilter = document.getElementById("category-filter");
+    const container = document.getElementById("catalog-books");
+
+    async function loadCategories() {
+      const cats = await fetchCategories();
+      cats.forEach((cat) => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = cat;
+        categoryFilter.appendChild(opt);
+      });
+    }
+
+    async function loadBooks() {
+      container.innerHTML = '<p class="loading">Loading…</p>';
+      const books = await fetchBooks({
+        category: categoryFilter.value,
+        search: searchInput.value.trim()
+      });
+      renderBooksGrid(container, Array.isArray(books) ? books : []);
+    }
+
+    document.getElementById("search-btn").addEventListener("click", loadBooks);
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") loadBooks();
+    });
+    categoryFilter.addEventListener("change", loadBooks);
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      updateCartBadge();
+      await loadCategories();
+      await loadBooks();
+    });
+  </script>
+</body>
+</html>

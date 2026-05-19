@@ -1,0 +1,7 @@
+com\litshelf\QueryParser.class
+com\litshelf\Server$CategoriesHandler.class
+com\litshelf\Book.class
+com\litshelf\JsonUtil.class
+com\litshelf\BookCatalog.class
+com\litshelf\Server.class
+com\litshelf\Server$BooksHandler.class

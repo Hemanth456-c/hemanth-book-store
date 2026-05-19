@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — LitShelf</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">📖 Lit<span>Shelf</span></a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="catalog.html">Catalog</a></li>
+        <li><a href="cart.html" class="cart-link">Cart <span id="cart-count" class="cart-badge">0</span></a></li>
+        <li><a href="about.html" class="active">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <article class="about-card">
+      <h2>About LitShelf</h2>
+      <p>
+        <strong>LitShelf</strong> is a simple digital bookstore built as a college-level web project.
+        It demonstrates a classic three-layer setup: HTML/CSS frontend, JavaScript for interactivity,
+        and a lightweight Java backend serving book data over HTTP.
+      </p>
+
+      <h2 style="margin-top: 1.5rem;">Features</h2>
+      <ul>
+        <li>Home page with featured books</li>
+        <li>Catalog with search and category filter</li>
+        <li>Shopping cart stored in browser (localStorage)</li>
+        <li>Demo checkout — no real payments</li>
+        <li>Java REST API with in-memory book list (no database)</li>
+      </ul>
+
+      <h2 style="margin-top: 1.5rem;">How it works</h2>
+      <p>
+        The Java server exposes <code>/api/books</code> and <code>/api/categories</code>.
+        The frontend fetches JSON and renders book cards. If the server is offline,
+        the same book list is used from a JavaScript fallback file so the UI still works.
+      </p>
+
+      <div class="tech-tags">
+        <span>HTML5</span>
+        <span>CSS3</span>
+        <span>JavaScript</span>
+        <span>Java 11</span>
+        <span>HttpServer API</span>
+        <span>No Database</span>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>LitShelf © 2026 — College Project · HTML · CSS · JavaScript · Java</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/cart.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", updateCartBadge);</script>
+</body>
+</html>

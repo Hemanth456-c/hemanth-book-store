@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LitShelf — Digital Bookstore</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">📖 Lit<span>Shelf</span></a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="catalog.html">Catalog</a></li>
+        <li><a href="cart.html" class="cart-link">Cart <span id="cart-count" class="cart-badge">0</span></a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Your Digital Campus Bookstore</h1>
+      <p>Browse fiction, tech, and study guides. Add to cart and checkout — all in your browser. Powered by a simple Java API.</p>
+      <a href="catalog.html" class="btn btn-primary">Browse Books</a>
+      <a href="about.html" class="btn btn-outline" style="margin-left: 0.5rem;">Learn More</a>
+    </section>
+
+    <h2 class="section-title">Featured Picks</h2>
+    <div id="featured-books">
+      <p class="loading">Loading featured books…</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>LitShelf © 2026 — College Project · HTML · CSS · JavaScript · Java</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/fallback-data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      updateCartBadge();
+      const container = document.getElementById("featured-books");
+      const books = await fetchBooks();
+      const list = Array.isArray(books) ? books.filter((b) => b.featured) : [];
+      renderBooksGrid(container, list);
+    });
+  </script>
+</body>
+</html>

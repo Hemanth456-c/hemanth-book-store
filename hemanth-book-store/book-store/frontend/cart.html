@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart — LitShelf</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">📖 Lit<span>Shelf</span></a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="catalog.html">Catalog</a></li>
+        <li><a href="cart.html" class="cart-link active">Cart <span id="cart-count" class="cart-badge">0</span></a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="section-title">Shopping Cart</h1>
+    <div id="cart-content"></div>
+  </main>
+
+  <footer class="site-footer">
+    <p>LitShelf © 2026 — College Project · HTML · CSS · JavaScript · Java</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    function renderCart() {
+      const container = document.getElementById("cart-content");
+      const cart = getCart();
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="cart-empty">
+            <p class="emoji">🛒</p>
+            <p>Your cart is empty.</p>
+            <a href="catalog.html" class="btn btn-primary" style="margin-top: 1rem;">Go to Catalog</a>
+          </div>`;
+        return;
+      }
+
+      let rows = cart.map((item) => `
+        <tr>
+          <td>${item.cover} ${item.title}</td>
+          <td>${item.author}</td>
+          <td>${formatPrice(item.price)}</td>
+          <td>
+            <input type="number" min="1" value="${item.qty}" data-id="${item.id}" class="qty-input" style="width: 4rem; padding: 0.25rem;">
+          </td>
+          <td>${formatPrice(item.price * item.qty)}</td>
+          <td><button type="button" class="remove-btn" data-id="${item.id}" title="Remove">✕</button></td>
+        </tr>
+      `).join("");
+
+      container.innerHTML = `
+        <table class="cart-table">
+          <thead>
+            <tr>
+              <th>Book</th>
+              <th>Author</th>
+              <th>Price</th>
+              <th>Qty</th>
+              <th>Subtotal</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div class="cart-summary">
+          <div class="row"><span>Items</span><span>${cartCount()}</span></div>
+          <div class="row total"><span>Total</span><span>${formatPrice(cartTotal())}</span></div>
+          <button type="button" class="btn btn-primary" style="width: 100%; margin-top: 1rem;" id="checkout-btn">Place Order (Demo)</button>
+          <button type="button" class="btn btn-teal" style="width: 100%; margin-top: 0.5rem;" id="clear-btn">Clear Cart</button>
+        </div>
+        <p style="margin-top: 1rem; color: var(--muted); font-size: 0.9rem;">
+          Demo checkout — no payment or database. Order is simulated in the browser only.
+        </p>`;
+
+      container.querySelectorAll(".remove-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          removeFromCart(Number(btn.dataset.id));
+          renderCart();
+        });
+      });
+
+      container.querySelectorAll(".qty-input").forEach((input) => {
+        input.addEventListener("change", () => {
+          updateQty(Number(input.dataset.id), Number(input.value));
+          renderCart();
+        });
+      });
+
+      document.getElementById("clear-btn").addEventListener("click", () => {
+        clearCart();
+        renderCart();
+      });
+
+      document.getElementById("checkout-btn").addEventListener("click", () => {
+        alert("Thank you! Your demo order was placed.\nTotal: " + formatPrice(cartTotal()));
+        clearCart();
+        renderCart();
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      updateCartBadge();
+      renderCart();
+    });
+  </script>
+</body>
+</html>
